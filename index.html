@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đặng Minh Sơn — TIN K119 CVA · Không Gian Giới Thiệu 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Thanh tiến độ cuộn trên cùng -->
+    <div class="scroll-progress-bar" aria-hidden="true">
+      <div class="scroll-progress-fill" id="scrollProgressFill"></div>
+    </div>
+
+    <!-- Header cố định tự thích ứng màu nền sáng/tối -->
+    <header class="site-header" id="siteHeader" data-theme="dark">
+      <a href="#hero" class="brand-lockup" aria-label="Trang chủ Đặng Minh Sơn">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="mark-square"><span class="mark-cutout"></span></span>
+          <span class="mark-dot"></span>
+        </span>
+        <span class="brand-name" id="brandName"></span>
+      </a>
+
+      <div class="header-actions">
+        <nav class="pill-nav" aria-label="Điều hướng chính">
+          <a href="#about" class="pill-link">Giới thiệu</a>
+          <span class="pill-bridge" aria-hidden="true"></span>
+          <a href="#works" class="pill-link">Dự án</a>
+          <span class="pill-bridge" aria-hidden="true"></span>
+          <a href="#sonwei-app" class="pill-link">sonwei.app</a>
+          <span class="pill-bridge" aria-hidden="true"></span>
+          <a href="#arcade" class="pill-link">Mini Game</a>
+          <span class="pill-bridge" aria-hidden="true"></span>
+          <a href="#tink119" class="pill-link">Tin K119</a>
+        </nav>
+
+        <a href="#contact" class="cta-pill cta-coral">Liên hệ</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Menu di động -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <nav class="mobile-nav-list">
+        <a href="#about" class="mobile-nav-link">Giới thiệu</a>
+        <a href="#works" class="mobile-nav-link">Dự án</a>
+        <a href="#sonwei-app" class="mobile-nav-link">sonwei.app</a>
+        <a href="#arcade" class="mobile-nav-link">Mini Game</a>
+        <a href="#tink119" class="mobile-nav-link">Tin K119</a>
+        <a href="#contact" class="cta-pill cta-coral mobile-cta">Liên hệ</a>
+      </nav>
+    </div>
+
+    <main>
+      <!-- =====================================================================
+           PHẦN 1-3: CHUỖI CUỘN 3D LIÊN HOÀN (Thấu kính -> Giọt nước -> Chai Sting Đỏ 3D)
+           ===================================================================== -->
+      <section class="scrub-master" id="hero" data-header-theme="dark">
+        <div class="scrub-sticky-stage">
+          <!-- Nền chuyển trắng nằm PHÍA SAU canvas 3D -->
+          <div class="philosophy-bg" id="philosophyBg" aria-hidden="true"></div>
+
+          <!-- Canvas WebGL 3D toàn màn hình -->
+          <canvas id="main3dCanvas" class="webgl-canvas" aria-hidden="true"></canvas>
+
+          <!-- Khung khẩu độ quang học đặc trưng (Vuông bo góc + Vòng tròn) -->
+          <div class="aperture-overlay" id="apertureOverlay" aria-hidden="true">
+            <div class="aperture-frame">
+              <div class="aperture-circle"></div>
+            </div>
+          </div>
+
+          <!-- Chương 0: Hero mở đầu -->
+          <div class="scrub-layer layer-hero" id="layerHero">
+            <div class="hero-center">
+              <h1 class="hero-title" id="heroTitle"></h1>
+              <p class="hero-subtitle" id="heroSubtitle"></p>
+              <div class="hero-chips" id="heroChips"></div>
+            </div>
+            <div class="hero-bottom-bar">
+              <div class="hero-meta-tag" id="heroRoleTag"></div>
+              <a href="#about" class="scroll-cue" aria-label="Cuộn xuống khám phá">
+                <span class="scroll-cue-arrow">↓</span>
+              </a>
+              <a href="#portrait" class="hero-touch-pill">
+                <span>Xem chân dung</span>
+                <span class="four-dot-icon" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Chương 1: Dẫn nhập -->
+          <div class="scrub-layer layer-intro" id="layerIntro">
+            <div class="intro-bottom-panel">
+              <p class="intro-headline" id="introHeadline"></p>
+              <p class="intro-sub" id="introSub"></p>
+            </div>
+          </div>
+
+          <!-- Chương 2: Giọt nước & Chỉ số cá nhân -->
+          <div class="scrub-layer layer-metrics" id="layerMetrics">
+            <div class="metrics-left">
+              <span class="eyebrow eyebrow-light">
+                <span class="eyebrow-dot"></span>
+                <span id="whatIDoLabel"></span>
+              </span>
+              <h2 class="metrics-statement" id="whatIDoStatement"></h2>
+            </div>
+            <div class="metrics-right" id="metricsList"></div>
+          </div>
+
+          <!-- Chương 3: Khắc họa chai Sting đỏ 3D xoay 360 độ -->
+          <div class="scrub-layer layer-artifact" id="layerArtifact">
+            <div class="artifact-left">
+              <span class="eyebrow eyebrow-light">
+                <span class="eyebrow-dot"></span>
+                <span>BIỂU TƯỢNG RIÊNG</span>
+              </span>
+              <h2 class="artifact-title" id="artifactTitle"></h2>
+              <p class="artifact-desc" id="artifactDesc"></p>
+            </div>
+            <div class="artifact-right" id="artifactMeta"></div>
+          </div>
+
+          <!-- Chương 4: Chuyển sang nền trắng & chai Sting đỏ đứng thẳng bên trái -->
+          <div class="scrub-layer layer-philosophy" id="layerPhilosophy">
+            <div class="philosophy-content">
+              <div class="philosophy-spacer" aria-hidden="true"></div>
+              <div class="philosophy-statements" id="philosophyStatements"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PHẦN 4: NHỊP THỞ TUYÊN NGÔN
+           ===================================================================== -->
+      <section class="statement-band" id="about" data-header-theme="light">
+        <div class="container">
+          <div class="bracket-box">
+            <span class="bracket-corner tl" aria-hidden="true"></span>
+            <span class="bracket-corner tr" aria-hidden="true"></span>
+            <span class="bracket-corner bl" aria-hidden="true"></span>
+            <span class="bracket-corner br" aria-hidden="true"></span>
+            <h2 class="display-serif statement-title" id="breatherTitle"></h2>
+            <p class="statement-sub" id="breatherSub"></p>
+            <div class="breather-pills" id="breatherPills"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PHẦN 5: BẢN SẮC CÁ NHÂN (3 cột ghim theo cuộn + Vòng tiến độ + Xoắn kép 3D)
+           ===================================================================== -->
+      <section class="pillars-section" id="pillars" data-header-theme="light">
+        <div class="pillars-sticky">
+          <div class="pillars-grid">
+            <div class="pillars-left">
+              <div>
+                <span class="eyebrow eyebrow-dark">
+                  <span class="eyebrow-dot"></span>
+                  <span>BẢN SẮC CÁ NHÂN</span>
+                </span>
+                <div class="pillar-copy-wrap">
+                  <h2 class="display-serif pillar-heading" id="pillarHeading"></h2>
+                  <p class="pillar-body" id="pillarBody"></p>
+                </div>
+                <a href="#tink119" class="cta-pill cta-coral">Xem lớp Tin K119</a>
+              </div>
+
+              <div class="pillar-tabs" id="pillarTabs" role="tablist" aria-label="Bản sắc cá nhân"></div>
+            </div>
+
+            <div class="pillars-center">
+              <div class="pillar-ring-wrap">
+                <svg class="pillar-progress-svg" viewBox="0 0 420 420" aria-hidden="true">
+                  <circle class="ring-track" cx="210" cy="210" r="196" />
+                  <circle class="ring-fill" id="pillarRingFill" cx="210" cy="210" r="196" />
+                </svg>
+                <div class="diamond-aperture">
+                  <canvas id="pillars3dCanvas" class="aperture-canvas" aria-hidden="true"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="pillars-right" id="pillarCards"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PHẦN 6: THẤU KÍNH KHÚC XẠ CHỮ (Nền xanh đậm)
+           ===================================================================== -->
+      <section class="refractive-bridge" id="bridge" data-header-theme="dark">
+        <div class="bridge-inner">
+          <p class="bridge-kicker" id="bridgeKicker"></p>
+          <h2 class="display-serif bridge-headline" id="bridgeHeadline"></h2>
+          <div class="refractive-lens-box" id="refractiveLensBox" aria-hidden="true">
+            <div class="refractive-lens-glass">
+              <div class="lens-caustic"></div>
+              <div class="lens-refract-text" id="lensRefractText"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PHẦN 7: CÁCH TÔI TẠO NÊN TRANG NÀY (Trái ghim 3D, phải 4 giai đoạn)
+           ===================================================================== -->
+      <section class="workflow-section" id="workflow" data-header-theme="dark">
+        <div class="container workflow-grid">
+          <div class="workflow-left">
+            <div class="workflow-sticky-inner">
+              <div>
+                <span class="eyebrow eyebrow-light">
+                  <span class="eyebrow-dot"></span>
+                  <span>QUY TRÌNH TỰ THỰC HIỆN</span>
+                </span>
+                <h2 class="display-serif workflow-title" id="workflowTitle"></h2>
+                <p class="workflow-desc" id="workflowDesc"></p>
+                <a href="#works" class="cta-pill cta-coral">Xem góc dự án</a>
+              </div>
+
+              <div class="workflow-visual-box">
+                <div class="workflow-aperture">
+                  <canvas id="workflow3dCanvas" class="aperture-canvas" aria-hidden="true"></canvas>
+                  <div class="workflow-phase-readout" id="workflowPhaseReadout">01 / ĐỊNH HÌNH CHẤT RIÊNG</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="workflow-right" id="workflowPhases"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PHẦN 8: GÓC DỰ ÁN & THỬ NGHIỆM CÁ NHÂN
+           ===================================================================== -->
+      <section class="works-section" id="works" data-header-theme="light">
+        <div class="container">
+          <div class="bracket-box works-header-box">
+            <span class="bracket-corner tl" aria-hidden="true"></span>
+            <span class="bracket-corner tr" aria-hidden="true"></span>
+            <span class="bracket-corner bl" aria-hidden="true"></span>
+            <span class="bracket-corner br" aria-hidden="true"></span>
+            <h2 class="display-serif section-title-center" id="worksTitle"></h2>
+            <p class="section-sub-center" id="worksSub"></p>
+          </div>
+
+          <div class="works-table-wrap">
+            <table class="works-table">
+              <thead>
+                <tr>
+                  <th>DỰ ÁN / CHỦ ĐỀ</th>
+                  <th>LĨNH VỰC</th>
+                  <th>VAI TRÒ</th>
+                  <th>TRẠNG THÁI</th>
+                  <th>NĂM</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="worksTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PHẦN 8B: CỬA SỔ LIVE CHẠY WEB KHÁC (https://sonwei.vercel.app)
+           ===================================================================== -->
+      <section class="live-window-section" id="sonwei-app" data-header-theme="light">
+        <div class="container">
+          <div class="live-window-header">
+            <div>
+              <span class="eyebrow eyebrow-dark">
+                <span class="eyebrow-dot"></span>
+                <span id="liveWindowEyebrow"></span>
+              </span>
+              <h2 class="display-serif live-window-title" id="liveWindowTitle"></h2>
+              <p class="live-window-desc" id="liveWindowDesc"></p>
+            </div>
+            <a href="https://sonwei.vercel.app" target="_blank" rel="noreferrer" class="cta-pill cta-coral">
+              Mở toàn màn hình ↗
+            </a>
+          </div>
+
+          <div class="browser-frame" id="browserFrame">
+            <div class="browser-toolbar">
+              <div class="traffic-lights" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="browser-url-pill" id="liveWindowUrl">https://sonwei.vercel.app</div>
+              <div class="browser-actions">
+                <button class="browser-btn" id="iframeReloadBtn" type="button">↻ Tải lại</button>
+                <button class="browser-btn" id="iframeExpandBtn" type="button">⤢ Mở rộng</button>
+              </div>
+            </div>
+            <div class="browser-viewport">
+              <iframe
+                id="liveWebIframe"
+                class="browser-iframe"
+                src="https://sonwei.vercel.app"
+                title="Trang web khác của Đặng Minh Sơn — sonwei.vercel.app"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PHẦN 8C: GÓC GIẢI TRÍ ARCADE (Flappy Sting, Rắn Săn Mồi, 2048)
+           ===================================================================== -->
+      <section class="arcade-section" id="arcade" data-header-theme="dark">
+        <div class="container arcade-grid">
+          <div class="arcade-info">
+            <span class="eyebrow eyebrow-light">
+              <span class="eyebrow-dot"></span>
+              <span id="arcadeEyebrow"></span>
+            </span>
+            <h2 class="display-serif arcade-title" id="arcadeTitle"></h2>
+            <p class="arcade-desc" id="arcadeDesc"></p>
+
+            <div class="arcade-tabs" role="tablist" aria-label="Chọn mini game">
+              <button class="arcade-tab-btn active" data-game="flappy" type="button">Flappy Sting</button>
+              <button class="arcade-tab-btn" data-game="snake" type="button">Rắn Săn Mồi</button>
+              <button class="arcade-tab-btn" data-game="2048" type="button">2048 Mini</button>
+            </div>
+
+            <div class="arcade-scoreboard">
+              <div class="score-box">
+                <span>ĐIỂM HIỆN TẠI</span>
+                <strong id="arcadeScore">0</strong>
+              </div>
+              <div class="score-box">
+                <span>KỶ LỤC CÁ NHÂN</span>
+                <strong id="arcadeBest">0</strong>
+              </div>
+            </div>
+
+            <p class="arcade-hint" id="arcadeHint"></p>
+          </div>
+
+          <div class="arcade-console">
+            <div class="arcade-screen-wrap">
+              <canvas id="arcadeCanvas" class="arcade-canvas"></canvas>
+              <div class="arcade-overlay visible" id="arcadeOverlay">
+                <h3 id="arcadeOverlayTitle">Flappy Sting</h3>
+                <p id="arcadeOverlaySub">Né các cột ống xanh để ghi điểm cùng chai Sting Đỏ</p>
+                <button class="cta-pill cta-coral" id="arcadeStartBtn" type="button">Bắt đầu chơi</button>
+              </div>
+            </div>
+
+            <div class="arcade-touch-bar" id="arcadeTouchBar" data-mode="tap">
+              <button class="cta-pill cta-white flap-btn" data-action="flap" type="button">
+                Chạm để bay (Space)
+              </button>
+              <div class="dpad-group">
+                <button class="pad-btn" data-action="left" type="button">← Trái</button>
+                <button class="pad-btn" data-action="up" type="button">↑ Lên</button>
+                <button class="pad-btn" data-action="down" type="button">↓ Xuống</button>
+                <button class="pad-btn" data-action="right" type="button">Phải →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PHẦN 9: CHÂN DUNG ĐẶNG MINH SƠN (Ảnh đại diện thật + Dấu ấn cá nhân)
+           ===================================================================== -->
+      <section class="portrait-section" id="portrait" data-header-theme="light">
+        <div class="container portrait-layout">
+          <div class="portrait-media-col">
+            <div class="portrait-aperture-frame">
+              <img id="portraitAvatar" src="" alt="Đặng Minh Sơn — TIN K119 CVA" />
+            </div>
+            <p class="portrait-caption" id="portraitCaption"></p>
+          </div>
+
+          <div class="portrait-info-col">
+            <span class="eyebrow eyebrow-dark">
+              <span class="eyebrow-dot"></span>
+              <span id="portraitEyebrow"></span>
+            </span>
+            <h2 class="display-serif portrait-title" id="portraitTitle"></h2>
+            <p class="portrait-bio" id="portraitBio"></p>
+            <div class="traits-grid" id="traitsGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PHẦN 10: GHI CHÚ NGẮN
+           ===================================================================== -->
+      <section class="notes-section" id="notes" data-header-theme="light">
+        <div class="container">
+          <div class="notes-top">
+            <div class="bracket-inline">
+              <span class="bracket-corner tl" aria-hidden="true"></span>
+              <span class="bracket-corner tr" aria-hidden="true"></span>
+              <span class="bracket-corner bl" aria-hidden="true"></span>
+              <span class="bracket-corner br" aria-hidden="true"></span>
+              <h2 class="display-serif notes-title">Ghi chú &amp; Cảm hứng</h2>
+            </div>
+            <div class="notes-controls">
+              <span class="notes-counter" id="notesCounter">1 / 3</span>
+              <button class="circle-nav-btn" id="notesPrev" aria-label="Ghi chú trước">←</button>
+              <button class="circle-nav-btn" id="notesNext" aria-label="Ghi chú tiếp">→</button>
+            </div>
+          </div>
+        </div>
+        <div class="notes-track-viewport">
+          <div class="notes-track" id="notesTrack"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PHẦN 11: KỶ NIỆM TẬP THỂ LỚP TIN K119 CVA (Cuộn 3D lật mở từng khung hình)
+           ===================================================================== -->
+      <section class="class-scrub-section" id="tink119" data-header-theme="dark">
+        <div class="class-sticky-stage">
+          <div class="container class-stage-grid">
+            <!-- Cột trái: Tiêu đề, tiến độ cuộn & mô tả theo từng bức ảnh -->
+            <div class="class-copy-col">
+              <div>
+                <span class="eyebrow eyebrow-light">
+                  <span class="eyebrow-dot"></span>
+                  <span id="classEyebrow"></span>
+                </span>
+                <h2 class="display-serif class-title" id="classTitle"></h2>
+                <p class="class-subtitle" id="classSubtitle"></p>
+              </div>
+
+              <div class="class-active-card">
+                <span class="class-slide-tag" id="classSlideTag"></span>
+                <h3 class="display-serif class-slide-title" id="classSlideTitle"></h3>
+                <p class="class-slide-desc" id="classSlideDesc"></p>
+              </div>
+
+              <div class="class-controls-row">
+                <div class="class-pill-dots" id="classThumbNav"></div>
+                <span class="class-counter" id="classCounter">01 / 03</span>
+              </div>
+            </div>
+
+            <!-- Cột phải: Sân khấu ảnh tập thể lớp với hiệu ứng chiều sâu & xoay 3D khi cuộn -->
+            <div class="class-gallery-col">
+              <div class="class-3d-deck" id="classDeck"></div>
+              <p class="class-zoom-hint">Cuộn để chuyển khoảnh khắc · Bấm vào ảnh để phóng to</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           PHẦN 12: LỜI KẾT & LIÊN HỆ
+           ===================================================================== -->
+      <section class="cta-section" id="contact" data-header-theme="dark">
+        <div class="cta-orbits" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="container cta-inner">
+          <h2 class="display-serif cta-title" id="ctaTitle"></h2>
+          <p class="cta-sub" id="ctaSub"></p>
+          <div class="cta-buttons">
+            <a href="https://www.facebook.com/SonWei99/" target="_blank" rel="noreferrer" class="cta-pill cta-coral">
+              Facebook SonWei99
+            </a>
+            <a href="#" class="cta-pill cta-white" id="ctaEmailBtn">Gửi Gmail cho Sơn</a>
+            <button class="cta-pill cta-outline-light" id="copyEmailBtn" type="button">Sao chép Gmail</button>
+          </div>
+          <p class="copy-toast" id="copyToast" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         FOOTER VỚI BIỂU TƯỢNG VÒNG THỦY TINH 3D
+         ===================================================================== -->
+    <footer class="site-footer" data-header-theme="dark">
+      <div class="container footer-grid">
+        <div class="footer-emblem-col">
+          <div class="footer-3d-box">
+            <canvas id="footer3dCanvas" class="aperture-canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+
+        <div class="footer-info-col">
+          <div class="footer-columns">
+            <div>
+              <p class="footer-label">THÔNG TIN CÁ NHÂN</p>
+              <p class="footer-text" id="footerLocation"></p>
+              <p class="footer-text muted" id="footerAvailability"></p>
+            </div>
+            <div>
+              <p class="footer-label">ĐIỀU HƯỚNG</p>
+              <ul class="footer-links">
+                <li><a href="#hero">Mở đầu</a></li>
+                <li><a href="#about">Giới thiệu</a></li>
+                <li><a href="#pillars">Bản sắc</a></li>
+                <li><a href="#portrait">Chân dung</a></li>
+                <li><a href="#tink119">Tập thể Tin K119</a></li>
+              </ul>
+            </div>
+            <div>
+              <p class="footer-label">LIÊN KẾT</p>
+              <ul class="footer-links" id="footerSocials"></ul>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <span id="footerCopyright"></span>
+            <span class="muted">Thiết kế &amp; lập trình hoàn toàn bởi Đặng Minh Sơn</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal chi tiết dự án -->
+    <div class="project-modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="project-modal-backdrop" id="modalBackdrop"></div>
+      <div class="project-modal-card">
+        <button class="modal-close" id="modalClose" aria-label="Đóng cửa sổ">✕</button>
+        <span class="eyebrow eyebrow-dark">
+          <span class="eyebrow-dot"></span>
+          <span id="modalDomain"></span>
+        </span>
+        <h3 class="display-serif modal-title" id="modalTitle"></h3>
+        <p class="modal-summary" id="modalSummary"></p>
+        <div class="modal-meta-grid" id="modalMetaGrid"></div>
+      </div>
+    </div>
+
+    <!-- Lightbox phóng to ảnh lớp Tin K119 -->
+    <div class="photo-lightbox" id="photoLightbox" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+      <div class="lightbox-inner">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Đóng ảnh">✕</button>
+        <img id="lightboxImg" src="" alt="" />
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
